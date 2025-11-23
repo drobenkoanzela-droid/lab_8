@@ -1,0 +1,168 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #1e1e1e;
+  box-sizing: border-box;
+}
+
+nav{
+  background-color: #1e1e1e;
+  border: 1px solid #d2ccc5;
+  padding: 10px;
+  text-align: center;
+  position: sticky;
+  top: 50px;
+  z-index: 99;
+}
+
+footer{
+  background-color: #d2ccc5;
+  padding: 10px;
+  text-align: left;
+}
+
+header {
+  background-color: #333;
+  color: #d2ccc5;
+  padding: 10px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  list-style: none;
+}
+
+nav li {
+  margin: 0;
+}
+
+nav a {
+  display: block;
+  padding: 10px 20px;
+  background-color: #d2ccc5;
+  border-radius: 5px;
+  color: #333;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s, color 0.3s;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-width: 400px;
+  max-width: 100%;
+  text-align: center;
+}
+
+nav a:hover {
+  background-color: white;
+  color: #333;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  padding: 15px;
+  flex: 1;
+}
+
+
+.content{
+  background-color: #d2ccc5;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+aside {
+  background-color: white;
+  position: sticky;
+  top: 60px;
+  margin-top: 20px;
+}
+
+@media (max-width: 400px) {
+
+  nav ul {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  nav li {
+    width: 100%;             
+  }
+
+  nav a {
+    width: 100%;             
+    flex: none;              
+    min-width: 0;            
+  }
+
+  main {
+    flex-direction: column;
+  }
+
+  aside {
+    order: 2;
+  }
+
+}
+
+@media (min-width: 401px) and (max-width: 768px) {
+  nav ul {
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  main {
+    flex-direction: column;
+  }
+
+  aside {
+    order: 2;
+  }
+
+  footer {
+    order: 3;
+  }
+}
+
+@media (min-width: 769px) {
+  nav ul {
+    flex-direction: row;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  main {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .content {
+    flex: 3;
+    order: 2;
+  }
+
+  aside {
+    flex: 1;
+    order: 1;
+    position: sticky;
+    top: 60px;
+    height: fit-content;
+  }
+}
